@@ -1,0 +1,33 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Silent Renew</title>
+  </head>
+  <body>
+    <script type="module">
+      import { OidcClient } from "@axa-fr/react-oidc";
+      new OidcClient().silentSigninCallback();
+    </script>
+  </body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Silent Renew</title>
+  </head>
+  <body>
+    <script type="module">
+      import { UserManager } from "oidc-client-ts";
+
+      const manager = new UserManager({
+        authority: "https://iip-server.dpkharazmi.com",
+        client_id: "0ffc74b9aca544c3a3c5b71094ce5ed7",
+        userStore: new WebStorageStateStore({ store: window.localStorage }),
+      });
+
+      manager.signinSilentCallback().catch(console.error);
+    </script>
+  </body>
+</html>
