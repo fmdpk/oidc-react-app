@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Silent Renew</title>
+  </head>
+  <body>
+    <script>
+      var checks = [
+        /[\?|&|#]code=/,
+        /[\?|&|#]error=/,
+        /[\?|&|#]token=/,
+        /[\?|&|#]id_token=/,
+        /[\?|&|#]access_token=/,
+      ];
+
+      function isResponse(str) {
+        if (!str) return false;
+        for (var i = 0; i < checks.length; i++) {
+          if (str.match(checks[i])) return true;
+        }
+        return false;
+      }
+
+      var message = isResponse(location.hash)
+        ? location.hash
+        : "#" + location.search;
+
+      if (window.parent && window.parent !== window) {
+        // Loaded inside iframe (silent renew)
+        window.parent.postMessage(
+          { type: "oidc-silent-callback", data: message },
+          location.origin,
+        );
+      } else if (window.opener && window.opener !== window) {
+        window.opener.postMessage(
+          { type: "oidc-silent-callback", data: message },
+          location.origin,
+        );
+      } else {
+        // Fallback
+        localStorage.setItem("oidc_callback_data", message);
+      }
+    </script>
+  </body>
+</html>

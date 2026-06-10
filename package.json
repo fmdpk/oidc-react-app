@@ -13,6 +13,7 @@
     "@axa-fr/react-oidc": "^7.27.8",
     "@tailwindcss/vite": "^4.3.0",
     "axios": "^1.17.0",
+    "oidc-client": "^1.11.5",
     "oidc-client-ts": "^3.5.0",
     "oidc-react": "^4.0.1",
     "react": "^19.2.6",
